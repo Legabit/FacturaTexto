@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+htmlcov/
+.coverage
+coverage.xml
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# OS / Editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local Docker / Data
+postgres-data/
+localstack-data/

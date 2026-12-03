@@ -1,0 +1,55 @@
+openapi: 3.0.3
+info:
+  title: FacturaTexto API
+  version: 0.1.0
+  description: Multi-tenant omnichannel CFDI 4.0 invoicing API
+paths:
+  /api/health/:
+    get:
+      operationId: health_retrieve
+      description: Public health check verifying runtime PostgreSQL connectivity.
+      summary: Service health check
+      tags:
+      - health
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+          description: ''
+components:
+  schemas:
+    DatabaseEnum:
+      enum:
+      - ok
+      - error
+      type: string
+      description: |-
+        * `ok` - ok
+        * `error` - error
+    HealthResponse:
+      type: object
+      description: Explicitly allowlisted health response payload.
+      properties:
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+        database:
+          $ref: '#/components/schemas/DatabaseEnum'
+      required:
+      - database
+      - status
+    StatusEnum:
+      enum:
+      - ok
+      - degraded
+      type: string
+      description: |-
+        * `ok` - ok
+        * `degraded` - degraded

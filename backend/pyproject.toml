@@ -1,0 +1,80 @@
+[project]
+name = "facturatexto-backend"
+version = "0.1.0"
+description = "FacturaTexto multi-tenant omnichannel CFDI 4.0 invoicing backend"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "argon2-cffi>=23.1.0",
+    "django>=5.2,<5.3",
+    "djangorestframework>=3.15.2",
+    "drf-spectacular>=0.28.0",
+    "gunicorn>=23.0.0",
+    "psycopg[binary]>=3.2.4",
+]
+
+[dependency-groups]
+dev = [
+    "bandit>=1.8.0",
+    "django-stubs[compatible-mypy]>=5.1.1",
+    "djangorestframework-stubs[compatible-mypy]>=3.15.2",
+    "factory-boy>=3.3.1",
+    "hypothesis>=6.122.0",
+    "mypy>=1.14.0",
+    "pip-audit>=2.7.3",
+    "pytest>=8.3.4",
+    "pytest-cov>=6.0.0",
+    "pytest-django>=4.9.0",
+    "ruff>=0.8.4",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["*/migrations/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "DJ", "SIM", "RUF"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S105", "S106", "S107", "S311"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = [
+    "mypy_django_plugin.main",
+    "mypy_drf_plugin.main",
+]
+strict = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+disallow_any_generics = true
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"
+
+[[tool.mypy.overrides]]
+module = "*.migrations.*"
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+addopts = "--cov=apps --cov-report=term-missing --cov-fail-under=90"
+
+[tool.coverage.run]
+source = ["apps"]
+branch = true
+omit = [
+    "apps/*/migrations/*",
+    "apps/*/tests/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

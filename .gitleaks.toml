@@ -1,0 +1,11 @@
+title = "FacturaTexto gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore lockfiles and non-secret placeholder test fixtures"
+paths = [
+  '''backend/uv\.lock$''',
+  '''frontend/pnpm-lock\.yaml$''',
+]

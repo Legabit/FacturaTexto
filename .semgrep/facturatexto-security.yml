@@ -1,0 +1,48 @@
+rules:
+  - id: facturatexto-no-django-extra
+    patterns:
+      - pattern: $QS.extra(...)
+    message: "Django .extra() is banned. Use parameterized ORM expressions."
+    languages: [python]
+    severity: ERROR
+
+  - id: facturatexto-no-rawsql
+    patterns:
+      - pattern: RawSQL(...)
+    message: "Django RawSQL() is banned. Use parameterized ORM expressions."
+    languages: [python]
+    severity: ERROR
+
+  - id: facturatexto-no-sql-interpolation
+    pattern-either:
+      - pattern: $CURSOR.execute(f"...", ...)
+      - pattern: $CURSOR.execute($SQL % $ARGS, ...)
+      - pattern: $CURSOR.execute($SQL.format(...), ...)
+      - pattern: $CURSOR.execute($LEFT + $RIGHT, ...)
+    message: "SQL interpolation in cursor.execute() is strictly prohibited. Use parameterized %s placeholders."
+    languages: [python]
+    severity: ERROR
+
+  - id: facturatexto-no-drf-fields-all
+    pattern: fields = "__all__"
+    message: "DRF serializers must define an explicit fields allowlist; never use fields = '__all__'."
+    languages: [python]
+    severity: ERROR
+
+  - id: facturatexto-no-dangerous-execution
+    pattern-either:
+      - pattern: subprocess.$FUNC(...)
+      - pattern: eval(...)
+      - pattern: exec(...)
+    message: "Shell execution and dynamic code evaluation (subprocess/eval/exec) are prohibited."
+    languages: [python]
+    severity: ERROR
+
+  - id: facturatexto-no-dangerously-set-inner-html
+    pattern-either:
+      - pattern: <$TAG dangerouslySetInnerHTML={...} />
+      - pattern: |
+          dangerouslySetInnerHTML: ...
+    message: "dangerouslySetInnerHTML is strictly banned in FacturaTexto React components."
+    languages: [typescript, javascript]
+    severity: ERROR

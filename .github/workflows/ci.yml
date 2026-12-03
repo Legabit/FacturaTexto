@@ -1,0 +1,143 @@
+name: FacturaTexto CI
+
+on:
+  push:
+    branches: [master, main, "feat/**"]
+  pull_request:
+    branches: [master, main]
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    name: Secret Scan (gitleaks)
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  sast-and-iac:
+    name: SAST & IaC Scans (Bandit, Semgrep, Checkov)
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install Python 3.12 and backend dev tools
+        working-directory: backend
+        run: uv sync --frozen
+      - name: Run Bandit SAST
+        working-directory: backend
+        run: uv run bandit -r apps config -ll
+      - name: Run Semgrep SAST + custom SQL/RLS rules
+        run: |
+          uvx semgrep --config p/owasp-top-ten --config .semgrep/facturatexto-security.yml --exclude .venv --exclude node_modules --exclude dist --error backend frontend
+      - name: Run Checkov IaC & container scan
+        run: |
+          uvx checkov -f backend/Dockerfile -f frontend/Dockerfile -f docker-compose.yml -f .github/workflows/ci.yml
+
+  backend:
+    name: Backend Lint, Typecheck, Security & RLS Tests
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    services:
+      postgres:
+        image: postgres:17.2-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_pg_super_password
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install backend dependencies
+        working-directory: backend
+        run: uv sync --frozen
+      - name: Initialize PostgreSQL roles (app_migrator & app_runtime)
+        env:
+          PGPASSWORD: ci_pg_super_password
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-client
+          psql -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -f docker/postgres/init-roles.sql
+      - name: Ruff lint & format check
+        working-directory: backend
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Mypy strict type check
+        working-directory: backend
+        run: uv run mypy apps config
+      - name: Dependency vulnerability audit (pip-audit)
+        working-directory: backend
+        run: uv run pip-audit
+      - name: Validate OpenAPI schema & check drift
+        working-directory: backend
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.test
+        run: |
+          uv run python manage.py spectacular --validate --fail-on-warn --file schema.yaml
+          git diff --exit-code schema.yaml
+      - name: Run pytest with RLS, Hypothesis & coverage gates
+        working-directory: backend
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.test
+          DATABASE_HOST: 127.0.0.1
+          DATABASE_PORT: "5432"
+        run: |
+          uv run pytest
+          uv run coverage report --include="apps/tenancy/*.py,apps/core/phone.py" --fail-under=100
+
+  frontend:
+    name: Frontend Contract, Lint, Typecheck & Vitest
+    runs-on: ubuntu-24.04
+    needs: backend
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.11.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: pnpm install --frozen-lockfile
+      - name: Dependency vulnerability audit (pnpm audit)
+        working-directory: frontend
+        run: pnpm audit --audit-level=high
+      - name: Regenerate OpenAPI TS types & verify zero drift
+        working-directory: frontend
+        run: |
+          pnpm generate:api
+          git diff --exit-code src/api/schema.d.ts
+      - name: ESLint & TypeScript check
+        working-directory: frontend
+        run: |
+          pnpm lint
+          pnpm typecheck
+      - name: Vitest + MSW smoke tests & production build
+        working-directory: frontend
+        run: |
+          pnpm test
+          pnpm build
