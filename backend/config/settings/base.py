@@ -27,6 +27,7 @@ INSTALLED_APPS = [
     "apps.organizations",
     "apps.accounts",
     "apps.tenancy",
+    "apps.catalogs",
 ]
 
 MIDDLEWARE = [
@@ -139,7 +140,28 @@ REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": [
         "rest_framework.renderers.JSONRenderer",
     ],
+    "DEFAULT_THROTTLE_CLASSES": [
+        "rest_framework.throttling.ScopedRateThrottle",
+    ],
+    "DEFAULT_THROTTLE_RATES": {
+        "auth_login": "20/minute",
+        "auth_register": "10/minute",
+        "auth_invite": "15/minute",
+        "logo_upload": "20/minute",
+    },
 }
+
+AWS_REGION = os.environ.get("AWS_REGION", "us-east-1")
+AWS_ENDPOINT_URL: str | None = os.environ.get("AWS_ENDPOINT_URL") or None
+AWS_S3_PUBLIC_ENDPOINT_URL: str | None = (
+    os.environ.get("AWS_S3_PUBLIC_ENDPOINT_URL") or AWS_ENDPOINT_URL
+)
+AWS_ACCESS_KEY_ID = os.environ.get("AWS_ACCESS_KEY_ID", "")
+AWS_SECRET_ACCESS_KEY = os.environ.get("AWS_SECRET_ACCESS_KEY", "")
+AWS_S3_FISCAL_BUCKET = os.environ.get("AWS_S3_FISCAL_BUCKET", "facturatexto-fiscal-local")
+AWS_SES_FROM_EMAIL = os.environ.get("AWS_SES_FROM_EMAIL", "facturacion@facturatexto.com")
+FRONTEND_APP_URL = os.environ.get("FRONTEND_APP_URL", "http://localhost:5173")
+INTERNAL_ADMIN_PATH = os.environ.get("INTERNAL_ADMIN_PATH", "internal-admin/")
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "FacturaTexto API",

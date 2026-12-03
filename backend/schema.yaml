@@ -4,6 +4,574 @@ info:
   version: 0.1.0
   description: Multi-tenant omnichannel CFDI 4.0 invoicing API
 paths:
+  /api/auth/accept-invite/:
+    post:
+      operationId: auth_accept_invite_create
+      description: Set initial Argon2 password using a single-use SHA-256-hashed team
+        invite token.
+      summary: Accept team invite and set password
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AcceptInvite'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AcceptInvite'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AcceptInvite'
+        required: true
+      responses:
+        '200':
+          description: Invite accepted
+  /api/auth/csrf/:
+    get:
+      operationId: auth_csrf_retrieve
+      description: Ensure CSRF cookie is set and return token for SPA memory storage.
+      summary: Issue CSRF token
+      tags:
+      - auth
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CsrfToken'
+          description: ''
+  /api/auth/login/:
+    post:
+      operationId: auth_login_create
+      description: Authenticate user credentials and establish HttpOnly session cookie.
+      summary: Login with email and password
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Login'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Login'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthSession'
+          description: ''
+        '401':
+          description: Invalid credentials
+  /api/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      description: Invalidate current session cookie (CSRF-protected).
+      summary: Logout current session
+      tags:
+      - auth
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/auth/me/:
+    get:
+      operationId: auth_me_retrieve
+      description: Return authenticated user identity and active organization memberships.
+      summary: Current user profile
+      tags:
+      - auth
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthSession'
+          description: ''
+  /api/auth/register/:
+    post:
+      operationId: auth_register_create
+      description: Self-service tenant signup creating User, Organization, and ADMIN
+        Membership.
+      summary: Register new organization and admin user
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterOrganization'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RegisterOrganization'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RegisterOrganization'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthSession'
+          description: ''
+  /api/custom-catalogs/:
+    get:
+      operationId: custom_catalogs_list
+      description: CRUD for company-defined reusable lookup catalogs.
+      tags:
+      - custom-catalogs
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OrganizationCatalog'
+          description: ''
+    post:
+      operationId: custom_catalogs_create
+      description: CRUD for company-defined reusable lookup catalogs.
+      tags:
+      - custom-catalogs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrganizationCatalog'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OrganizationCatalog'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OrganizationCatalog'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizationCatalog'
+          description: ''
+  /api/custom-catalogs/{catalog_id}/entries/:
+    get:
+      operationId: custom_catalogs_entries_list
+      description: CRUD for entries within a tenant-owned OrganizationCatalog.
+      parameters:
+      - in: path
+        name: catalog_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - custom-catalogs
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OrganizationCatalogEntry'
+          description: ''
+    post:
+      operationId: custom_catalogs_entries_create
+      description: CRUD for entries within a tenant-owned OrganizationCatalog.
+      parameters:
+      - in: path
+        name: catalog_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - custom-catalogs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrganizationCatalogEntry'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OrganizationCatalogEntry'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OrganizationCatalogEntry'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizationCatalogEntry'
+          description: ''
+  /api/custom-catalogs/{catalog_id}/entries/{id}/:
+    get:
+      operationId: custom_catalogs_entries_retrieve
+      description: CRUD for entries within a tenant-owned OrganizationCatalog.
+      parameters:
+      - in: path
+        name: catalog_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - custom-catalogs
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizationCatalogEntry'
+          description: ''
+    patch:
+      operationId: custom_catalogs_entries_partial_update
+      description: CRUD for entries within a tenant-owned OrganizationCatalog.
+      parameters:
+      - in: path
+        name: catalog_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - custom-catalogs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedOrganizationCatalogEntry'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedOrganizationCatalogEntry'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedOrganizationCatalogEntry'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizationCatalogEntry'
+          description: ''
+    delete:
+      operationId: custom_catalogs_entries_destroy
+      description: CRUD for entries within a tenant-owned OrganizationCatalog.
+      parameters:
+      - in: path
+        name: catalog_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - custom-catalogs
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/custom-catalogs/{id}/:
+    get:
+      operationId: custom_catalogs_retrieve
+      description: CRUD for company-defined reusable lookup catalogs.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: Un Cadena UUID que identifique este organization catalog.
+        required: true
+      tags:
+      - custom-catalogs
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizationCatalog'
+          description: ''
+    put:
+      operationId: custom_catalogs_update
+      description: CRUD for company-defined reusable lookup catalogs.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: Un Cadena UUID que identifique este organization catalog.
+        required: true
+      tags:
+      - custom-catalogs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrganizationCatalog'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OrganizationCatalog'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OrganizationCatalog'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizationCatalog'
+          description: ''
+    patch:
+      operationId: custom_catalogs_partial_update
+      description: CRUD for company-defined reusable lookup catalogs.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: Un Cadena UUID que identifique este organization catalog.
+        required: true
+      tags:
+      - custom-catalogs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedOrganizationCatalog'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedOrganizationCatalog'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedOrganizationCatalog'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizationCatalog'
+          description: ''
+    delete:
+      operationId: custom_catalogs_destroy
+      description: CRUD for company-defined reusable lookup catalogs.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: Un Cadena UUID que identifique este organization catalog.
+        required: true
+      tags:
+      - custom-catalogs
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/customers/:
+    get:
+      operationId: customers_list
+      description: CRUD & parameterized search for frequent Customer records.
+      tags:
+      - customers
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Customer'
+          description: ''
+    post:
+      operationId: customers_create
+      description: CRUD & parameterized search for frequent Customer records.
+      tags:
+      - customers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Customer'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Customer'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Customer'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+          description: ''
+  /api/customers/{id}/:
+    get:
+      operationId: customers_retrieve
+      description: CRUD & parameterized search for frequent Customer records.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: Un Cadena UUID que identifique este customer.
+        required: true
+      tags:
+      - customers
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+          description: ''
+    put:
+      operationId: customers_update
+      description: CRUD & parameterized search for frequent Customer records.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: Un Cadena UUID que identifique este customer.
+        required: true
+      tags:
+      - customers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Customer'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Customer'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Customer'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+          description: ''
+    patch:
+      operationId: customers_partial_update
+      description: CRUD & parameterized search for frequent Customer records.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: Un Cadena UUID que identifique este customer.
+        required: true
+      tags:
+      - customers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomer'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomer'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomer'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+          description: ''
+    delete:
+      operationId: customers_destroy
+      description: CRUD & parameterized search for frequent Customer records.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: Un Cadena UUID que identifique este customer.
+        required: true
+      tags:
+      - customers
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
   /api/health/:
     get:
       operationId: health_retrieve
@@ -24,8 +592,662 @@ paths:
               schema:
                 $ref: '#/components/schemas/HealthResponse'
           description: ''
+  /api/invoice-fields/:
+    get:
+      operationId: invoice_fields_list
+      description: CRUD and dry-run validation preview for company-defined InvoiceFieldDefinitions.
+      tags:
+      - invoice-fields
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/InvoiceFieldDefinition'
+          description: ''
+    post:
+      operationId: invoice_fields_create
+      description: CRUD and dry-run validation preview for company-defined InvoiceFieldDefinitions.
+      tags:
+      - invoice-fields
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvoiceFieldDefinition'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/InvoiceFieldDefinition'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/InvoiceFieldDefinition'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvoiceFieldDefinition'
+          description: ''
+  /api/invoice-fields/{id}/:
+    get:
+      operationId: invoice_fields_retrieve
+      description: CRUD and dry-run validation preview for company-defined InvoiceFieldDefinitions.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: Un Cadena UUID que identifique este invoice field definition.
+        required: true
+      tags:
+      - invoice-fields
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvoiceFieldDefinition'
+          description: ''
+    put:
+      operationId: invoice_fields_update
+      description: CRUD and dry-run validation preview for company-defined InvoiceFieldDefinitions.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: Un Cadena UUID que identifique este invoice field definition.
+        required: true
+      tags:
+      - invoice-fields
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvoiceFieldDefinition'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/InvoiceFieldDefinition'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/InvoiceFieldDefinition'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvoiceFieldDefinition'
+          description: ''
+    patch:
+      operationId: invoice_fields_partial_update
+      description: CRUD and dry-run validation preview for company-defined InvoiceFieldDefinitions.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: Un Cadena UUID que identifique este invoice field definition.
+        required: true
+      tags:
+      - invoice-fields
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedInvoiceFieldDefinition'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedInvoiceFieldDefinition'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedInvoiceFieldDefinition'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvoiceFieldDefinition'
+          description: ''
+    delete:
+      operationId: invoice_fields_destroy
+      description: CRUD and dry-run validation preview for company-defined InvoiceFieldDefinitions.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: Un Cadena UUID que identifique este invoice field definition.
+        required: true
+      tags:
+      - invoice-fields
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/invoice-fields/preview-validate/:
+    post:
+      operationId: invoice_fields_preview_validate_create
+      description: CRUD and dry-run validation preview for company-defined InvoiceFieldDefinitions.
+      summary: Dry-run validate and resolve active custom fields
+      tags:
+      - invoice-fields
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomFieldPreviewRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CustomFieldPreviewRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CustomFieldPreviewRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomFieldPreviewResponse'
+          description: ''
+  /api/item-templates/:
+    get:
+      operationId: item_templates_list
+      description: CRUD & parameterized search for editable ItemTemplate records.
+      tags:
+      - item-templates
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ItemTemplate'
+          description: ''
+    post:
+      operationId: item_templates_create
+      description: CRUD & parameterized search for editable ItemTemplate records.
+      tags:
+      - item-templates
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ItemTemplate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ItemTemplate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ItemTemplate'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemTemplate'
+          description: ''
+  /api/item-templates/{id}/:
+    get:
+      operationId: item_templates_retrieve
+      description: CRUD & parameterized search for editable ItemTemplate records.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: Un Cadena UUID que identifique este item template.
+        required: true
+      tags:
+      - item-templates
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemTemplate'
+          description: ''
+    put:
+      operationId: item_templates_update
+      description: CRUD & parameterized search for editable ItemTemplate records.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: Un Cadena UUID que identifique este item template.
+        required: true
+      tags:
+      - item-templates
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ItemTemplate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ItemTemplate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ItemTemplate'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemTemplate'
+          description: ''
+    patch:
+      operationId: item_templates_partial_update
+      description: CRUD & parameterized search for editable ItemTemplate records.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: Un Cadena UUID que identifique este item template.
+        required: true
+      tags:
+      - item-templates
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedItemTemplate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedItemTemplate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedItemTemplate'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemTemplate'
+          description: ''
+    delete:
+      operationId: item_templates_destroy
+      description: CRUD & parameterized search for editable ItemTemplate records.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: Un Cadena UUID que identifique este item template.
+        required: true
+      tags:
+      - item-templates
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/organization/:
+    get:
+      operationId: organization_retrieve
+      description: Retrieve or update the active Organization's fiscal profile.
+      summary: Get active organization fiscal profile
+      tags:
+      - organization
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizationProfile'
+          description: ''
+    patch:
+      operationId: organization_partial_update
+      description: Retrieve or update the active Organization's fiscal profile.
+      summary: Update active organization fiscal profile
+      tags:
+      - organization
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedOrganizationProfile'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedOrganizationProfile'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedOrganizationProfile'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizationProfile'
+          description: ''
+  /api/organization/logo/:
+    post:
+      operationId: organization_logo_create
+      description: Upload validated PNG/JPEG/WEBP logo directly to private S3.
+      summary: Upload organization logo to private S3
+      tags:
+      - organization
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OrganizationLogoUpload'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizationLogoResponse'
+          description: ''
+  /api/team/memberships/:
+    get:
+      operationId: team_memberships_list
+      description: List or create organization team memberships and WhatsApp/Portal
+        roles.
+      summary: List organization memberships
+      tags:
+      - team
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TeamMembership'
+          description: ''
+    post:
+      operationId: team_memberships_create
+      description: List or create organization team memberships and WhatsApp/Portal
+        roles.
+      summary: Add or invite a team member
+      tags:
+      - team
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TeamMembershipCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TeamMembershipCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TeamMembershipCreate'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamMembership'
+          description: ''
+  /api/team/memberships/{membership_id}/:
+    patch:
+      operationId: team_memberships_partial_update
+      description: Update or remove a membership while enforcing 1-to-1 supervisor
+        governance.
+      summary: Update team member roles or supervisor assignment
+      parameters:
+      - in: path
+        name: membership_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - team
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTeamMembershipUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTeamMembershipUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTeamMembershipUpdate'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamMembership'
+          description: ''
+    delete:
+      operationId: team_memberships_destroy
+      description: Update or remove a membership while enforcing 1-to-1 supervisor
+        governance.
+      summary: Delete a team membership
+      parameters:
+      - in: path
+        name: membership_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - team
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/team/supervisors/:
+    get:
+      operationId: team_supervisors_list
+      description: List active memberships eligible to supervise Generators in the
+        active org.
+      summary: List eligible supervisors in active organization
+      tags:
+      - team
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SupervisorOption'
+          description: ''
 components:
   schemas:
+    AcceptInvite:
+      type: object
+      properties:
+        organization_id:
+          type: string
+          format: uuid
+        token:
+          type: string
+          maxLength: 128
+        password:
+          type: string
+          writeOnly: true
+          maxLength: 128
+          minLength: 12
+      required:
+      - organization_id
+      - password
+      - token
+    AppliesToEnum:
+      enum:
+      - INVOICE_HEADER
+      - LINE_ITEM
+      type: string
+      description: |-
+        * `INVOICE_HEADER` - Invoice Header
+        * `LINE_ITEM` - Line Item
+    AuthSession:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/UserSummary'
+        memberships:
+          type: array
+          items:
+            $ref: '#/components/schemas/MembershipSummary'
+        csrf_token:
+          type: string
+      required:
+      - csrf_token
+      - memberships
+      - user
+    BillingStatusEnum:
+      enum:
+      - TRIAL
+      - ACTIVE
+      - PAST_DUE
+      - SUSPENDED
+      - CANCELLED
+      type: string
+      description: |-
+        * `TRIAL` - Trial
+        * `ACTIVE` - Active
+        * `PAST_DUE` - Past Due
+        * `SUSPENDED` - Suspended
+        * `CANCELLED` - Cancelled
+    CsrfToken:
+      type: object
+      properties:
+        csrf_token:
+          type: string
+      required:
+      - csrf_token
+    CustomFieldPreviewRequest:
+      type: object
+      properties:
+        customer_id:
+          type: string
+          format: uuid
+          nullable: true
+        item_template_id:
+          type: string
+          format: uuid
+          nullable: true
+        inputs:
+          type: object
+          additionalProperties: {}
+    CustomFieldPreviewResponse:
+      type: object
+      properties:
+        resolved:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResolvedFieldItem'
+      required:
+      - resolved
+    Customer:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        rfc:
+          type: string
+          maxLength: 13
+        legal_name:
+          type: string
+          maxLength: 255
+        tax_regime:
+          type: string
+          maxLength: 10
+        postal_code:
+          type: string
+          maxLength: 5
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        internal_code:
+          type: string
+          maxLength: 64
+        default_payment_form:
+          type: string
+          maxLength: 4
+        default_cfdi_use:
+          type: string
+          maxLength: 8
+        credit_days:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        extra_attributes: {}
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - email
+      - id
+      - legal_name
+      - postal_code
+      - rfc
+      - tax_regime
+      - updated_at
     DatabaseEnum:
       enum:
       - ok
@@ -45,6 +1267,650 @@ components:
       required:
       - database
       - status
+    InvoiceFieldDefinition:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        key:
+          type: string
+          maxLength: 64
+        label:
+          type: string
+          maxLength: 120
+        prompt_text:
+          type: string
+          maxLength: 255
+        applies_to:
+          $ref: '#/components/schemas/AppliesToEnum'
+        display_order:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        is_required:
+          type: boolean
+        is_active:
+          type: boolean
+        source_type:
+          $ref: '#/components/schemas/SourceTypeEnum'
+        source_config: {}
+        target_mapping:
+          $ref: '#/components/schemas/TargetMappingEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - key
+      - label
+      - source_type
+      - updated_at
+    ItemTemplate:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 120
+        description:
+          type: string
+          maxLength: 1000
+        sku:
+          type: string
+          maxLength: 64
+        sat_product_key:
+          type: string
+          maxLength: 8
+        sat_unit_key:
+          type: string
+          maxLength: 3
+        default_unit_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        tax_config: {}
+        sample_tax_preview:
+          type: object
+          additionalProperties:
+            type: string
+          readOnly: true
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - default_unit_price
+      - description
+      - id
+      - name
+      - sample_tax_preview
+      - sat_product_key
+      - sat_unit_key
+      - updated_at
+    Login:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+      required:
+      - email
+      - password
+    MembershipSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        organization_id:
+          type: string
+          format: uuid
+          readOnly: true
+        organization_name:
+          type: string
+          readOnly: true
+        organization_rfc:
+          type: string
+          readOnly: true
+        portal_role:
+          $ref: '#/components/schemas/PortalRoleEnum'
+        whatsapp_role:
+          $ref: '#/components/schemas/WhatsappRoleEnum'
+        is_active:
+          type: boolean
+      required:
+      - id
+      - organization_id
+      - organization_name
+      - organization_rfc
+    OrganizationCatalog:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        slug:
+          type: string
+          maxLength: 64
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          maxLength: 120
+        description:
+          type: string
+          maxLength: 500
+        is_active:
+          type: boolean
+        entry_count:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - entry_count
+      - id
+      - name
+      - slug
+      - updated_at
+    OrganizationCatalogEntry:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        catalog_id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 64
+        label:
+          type: string
+          maxLength: 255
+        metadata: {}
+        display_order:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - catalog_id
+      - code
+      - created_at
+      - id
+      - label
+      - updated_at
+    OrganizationLogoResponse:
+      type: object
+      properties:
+        logo_s3_key:
+          type: string
+        logo_url:
+          type: string
+          format: uri
+      required:
+      - logo_s3_key
+      - logo_url
+    OrganizationLogoUpload:
+      type: object
+      properties:
+        file:
+          type: string
+          format: uri
+      required:
+      - file
+    OrganizationProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+        rfc:
+          type: string
+          maxLength: 13
+        tax_regime:
+          type: string
+          maxLength: 10
+        postal_code:
+          type: string
+          maxLength: 5
+        reply_to_email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        cc_email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        logo_s3_key:
+          type: string
+          readOnly: true
+        logo_url:
+          type: string
+          nullable: true
+          readOnly: true
+        billing_status:
+          allOf:
+          - $ref: '#/components/schemas/BillingStatusEnum'
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - billing_status
+      - created_at
+      - id
+      - is_active
+      - logo_s3_key
+      - logo_url
+      - name
+      - updated_at
+    PatchedCustomer:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        rfc:
+          type: string
+          maxLength: 13
+        legal_name:
+          type: string
+          maxLength: 255
+        tax_regime:
+          type: string
+          maxLength: 10
+        postal_code:
+          type: string
+          maxLength: 5
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        internal_code:
+          type: string
+          maxLength: 64
+        default_payment_form:
+          type: string
+          maxLength: 4
+        default_cfdi_use:
+          type: string
+          maxLength: 8
+        credit_days:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        extra_attributes: {}
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedInvoiceFieldDefinition:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        key:
+          type: string
+          maxLength: 64
+        label:
+          type: string
+          maxLength: 120
+        prompt_text:
+          type: string
+          maxLength: 255
+        applies_to:
+          $ref: '#/components/schemas/AppliesToEnum'
+        display_order:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        is_required:
+          type: boolean
+        is_active:
+          type: boolean
+        source_type:
+          $ref: '#/components/schemas/SourceTypeEnum'
+        source_config: {}
+        target_mapping:
+          $ref: '#/components/schemas/TargetMappingEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedItemTemplate:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 120
+        description:
+          type: string
+          maxLength: 1000
+        sku:
+          type: string
+          maxLength: 64
+        sat_product_key:
+          type: string
+          maxLength: 8
+        sat_unit_key:
+          type: string
+          maxLength: 3
+        default_unit_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        tax_config: {}
+        sample_tax_preview:
+          type: object
+          additionalProperties:
+            type: string
+          readOnly: true
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedOrganizationCatalog:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        slug:
+          type: string
+          maxLength: 64
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          maxLength: 120
+        description:
+          type: string
+          maxLength: 500
+        is_active:
+          type: boolean
+        entry_count:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedOrganizationCatalogEntry:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        catalog_id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 64
+        label:
+          type: string
+          maxLength: 255
+        metadata: {}
+        display_order:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedOrganizationProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+        rfc:
+          type: string
+          maxLength: 13
+        tax_regime:
+          type: string
+          maxLength: 10
+        postal_code:
+          type: string
+          maxLength: 5
+        reply_to_email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        cc_email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        logo_s3_key:
+          type: string
+          readOnly: true
+        logo_url:
+          type: string
+          nullable: true
+          readOnly: true
+        billing_status:
+          allOf:
+          - $ref: '#/components/schemas/BillingStatusEnum'
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedTeamMembershipUpdate:
+      type: object
+      properties:
+        full_name:
+          type: string
+          maxLength: 255
+        phone_number:
+          type: string
+          nullable: true
+          maxLength: 32
+        portal_role:
+          $ref: '#/components/schemas/PortalRoleEnum'
+        whatsapp_role:
+          $ref: '#/components/schemas/WhatsappRoleEnum'
+        supervisor_membership:
+          type: string
+          format: uuid
+          nullable: true
+        is_active:
+          type: boolean
+    PortalRoleEnum:
+      enum:
+      - ADMIN
+      - SUPERVISOR
+      - GENERATOR
+      - VIEWER
+      - NONE
+      type: string
+      description: |-
+        * `ADMIN` - Admin
+        * `SUPERVISOR` - Supervisor
+        * `GENERATOR` - Generator
+        * `VIEWER` - Viewer
+        * `NONE` - None
+    RegisterOrganization:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+          maxLength: 128
+          minLength: 12
+        full_name:
+          type: string
+          maxLength: 255
+        phone_number:
+          type: string
+          maxLength: 32
+        organization_name:
+          type: string
+          maxLength: 255
+        rfc:
+          type: string
+          maxLength: 13
+        tax_regime:
+          type: string
+          default: '601'
+          maxLength: 10
+        postal_code:
+          type: string
+          maxLength: 5
+      required:
+      - email
+      - full_name
+      - organization_name
+      - password
+      - postal_code
+      - rfc
+    ResolvedFieldItem:
+      type: object
+      properties:
+        key:
+          type: string
+        target_mapping:
+          type: string
+        raw_value:
+          type: string
+        formatted_value:
+          type: string
+        label:
+          type: string
+      required:
+      - formatted_value
+      - key
+      - label
+      - raw_value
+      - target_mapping
+    SourceTypeEnum:
+      enum:
+      - DB_ENTITY_FIELD
+      - DB_CATALOG_SELECT
+      - OPEN_FIELD
+      - FIXED_DEFAULT
+      type: string
+      description: |-
+        * `DB_ENTITY_FIELD` - Database Entity Field
+        * `DB_CATALOG_SELECT` - Database Catalog Select
+        * `OPEN_FIELD` - Open Input Field
+        * `FIXED_DEFAULT` - Fixed Default
     StatusEnum:
       enum:
       - ok
@@ -53,3 +1919,170 @@ components:
       description: |-
         * `ok` - ok
         * `degraded` - degraded
+    SupervisorOption:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        full_name:
+          type: string
+          readOnly: true
+        portal_role:
+          $ref: '#/components/schemas/PortalRoleEnum'
+        whatsapp_role:
+          $ref: '#/components/schemas/WhatsappRoleEnum'
+      required:
+      - email
+      - full_name
+      - id
+    TargetMappingEnum:
+      enum:
+      - INTERNAL_METADATA
+      - PDF_CUSTOM_SECTION
+      - EMAIL_METADATA
+      - CFDI_SERIES
+      - CFDI_EXTERNAL_ID
+      - CFDI_PAYMENT_FORM
+      - CFDI_USE
+      - CFDI_CONDITIONS
+      - ITEM_SKU
+      type: string
+      description: |-
+        * `INTERNAL_METADATA` - Internal Metadata
+        * `PDF_CUSTOM_SECTION` - PDF Custom Section
+        * `EMAIL_METADATA` - Email Metadata
+        * `CFDI_SERIES` - CFDI Series
+        * `CFDI_EXTERNAL_ID` - CFDI External ID
+        * `CFDI_PAYMENT_FORM` - CFDI Payment Form
+        * `CFDI_USE` - CFDI Use
+        * `CFDI_CONDITIONS` - CFDI Conditions
+        * `ITEM_SKU` - Item SKU
+    TeamMembership:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        user_id:
+          type: string
+          format: uuid
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        full_name:
+          type: string
+          readOnly: true
+        phone_number:
+          type: string
+          readOnly: true
+          nullable: true
+        portal_role:
+          $ref: '#/components/schemas/PortalRoleEnum'
+        whatsapp_role:
+          $ref: '#/components/schemas/WhatsappRoleEnum'
+        supervisor_membership:
+          type: string
+          format: uuid
+          nullable: true
+        supervisor_email:
+          type: string
+          format: email
+          readOnly: true
+          nullable: true
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - email
+      - full_name
+      - id
+      - phone_number
+      - supervisor_email
+      - updated_at
+      - user_id
+    TeamMembershipCreate:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        full_name:
+          type: string
+          default: ''
+          maxLength: 255
+        phone_number:
+          type: string
+          nullable: true
+          maxLength: 32
+        portal_role:
+          allOf:
+          - $ref: '#/components/schemas/PortalRoleEnum'
+          default: NONE
+        whatsapp_role:
+          allOf:
+          - $ref: '#/components/schemas/WhatsappRoleEnum'
+          default: NONE
+        supervisor_membership:
+          type: string
+          format: uuid
+          nullable: true
+        send_invite:
+          type: boolean
+          default: true
+      required:
+      - email
+    UserSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        full_name:
+          type: string
+          readOnly: true
+        phone_number:
+          type: string
+          readOnly: true
+          nullable: true
+      required:
+      - email
+      - full_name
+      - id
+      - phone_number
+    WhatsappRoleEnum:
+      enum:
+      - SUPERVISOR
+      - GENERATOR
+      - NONE
+      type: string
+      description: |-
+        * `SUPERVISOR` - Supervisor
+        * `GENERATOR` - Generator
+        * `NONE` - None
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid

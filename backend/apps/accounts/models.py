@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
+import secrets
 import uuid
+from datetime import timedelta
 from typing import Any, ClassVar
 
 from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
@@ -11,9 +14,11 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import Q
 from django.db.models.functions import Lower
+from django.utils import timezone
 
 from apps.core.phone import normalize_mx_phone, validate_mx_phone
 from apps.organizations.models import Organization
+from apps.tenancy.models import TenantScopedModel
 
 
 class PortalRole(models.TextChoices):
@@ -241,3 +246,48 @@ class Membership(models.Model):
                     "Cannot deactivate or demote a Supervisor while active Generators "
                     "remain linked."
                 )
+
+
+class TeamInvite(TenantScopedModel):
+    """Single-use SHA-256-hashed invitation token for portal password setup."""
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="team_invites")
+    token_hash = models.CharField(max_length=64, unique=True)
+    expires_at = models.DateTimeField()
+    used_at = models.DateTimeField(null=True, blank=True)
+    invited_by = models.ForeignKey(
+        User,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="sent_team_invites",
+    )
+
+    class Meta:
+        ordering = ("-created_at", "id")
+
+    def __str__(self) -> str:
+        return f"Invite({self.user_id}@{self.organization_id})"
+
+    @staticmethod
+    def hash_token(raw_token: str) -> str:
+        return hashlib.sha256(raw_token.encode("utf-8")).hexdigest()
+
+    @classmethod
+    def issue(
+        cls,
+        *,
+        organization: Organization,
+        user: User,
+        invited_by: User | None,
+        ttl_hours: int = 72,
+    ) -> tuple[TeamInvite, str]:
+        raw_token = secrets.token_urlsafe(32)
+        invite = cls.objects.create(
+            organization=organization,
+            user=user,
+            token_hash=cls.hash_token(raw_token),
+            expires_at=timezone.now() + timedelta(hours=ttl_hours),
+            invited_by=invited_by,
+        )
+        return invite, raw_token

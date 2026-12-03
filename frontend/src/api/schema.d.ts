@@ -4,6 +4,239 @@
  */
 
 export interface paths {
+    "/api/auth/accept-invite/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accept team invite and set password
+         * @description Set initial Argon2 password using a single-use SHA-256-hashed team invite token.
+         */
+        post: operations["auth_accept_invite_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/csrf/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Issue CSRF token
+         * @description Ensure CSRF cookie is set and return token for SPA memory storage.
+         */
+        get: operations["auth_csrf_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/login/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Login with email and password
+         * @description Authenticate user credentials and establish HttpOnly session cookie.
+         */
+        post: operations["auth_login_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/logout/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Logout current session
+         * @description Invalidate current session cookie (CSRF-protected).
+         */
+        post: operations["auth_logout_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/me/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Current user profile
+         * @description Return authenticated user identity and active organization memberships.
+         */
+        get: operations["auth_me_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/register/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Register new organization and admin user
+         * @description Self-service tenant signup creating User, Organization, and ADMIN Membership.
+         */
+        post: operations["auth_register_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/custom-catalogs/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD for company-defined reusable lookup catalogs. */
+        get: operations["custom_catalogs_list"];
+        put?: never;
+        /** @description CRUD for company-defined reusable lookup catalogs. */
+        post: operations["custom_catalogs_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/custom-catalogs/{catalog_id}/entries/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD for entries within a tenant-owned OrganizationCatalog. */
+        get: operations["custom_catalogs_entries_list"];
+        put?: never;
+        /** @description CRUD for entries within a tenant-owned OrganizationCatalog. */
+        post: operations["custom_catalogs_entries_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/custom-catalogs/{catalog_id}/entries/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD for entries within a tenant-owned OrganizationCatalog. */
+        get: operations["custom_catalogs_entries_retrieve"];
+        put?: never;
+        post?: never;
+        /** @description CRUD for entries within a tenant-owned OrganizationCatalog. */
+        delete: operations["custom_catalogs_entries_destroy"];
+        options?: never;
+        head?: never;
+        /** @description CRUD for entries within a tenant-owned OrganizationCatalog. */
+        patch: operations["custom_catalogs_entries_partial_update"];
+        trace?: never;
+    };
+    "/api/custom-catalogs/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD for company-defined reusable lookup catalogs. */
+        get: operations["custom_catalogs_retrieve"];
+        /** @description CRUD for company-defined reusable lookup catalogs. */
+        put: operations["custom_catalogs_update"];
+        post?: never;
+        /** @description CRUD for company-defined reusable lookup catalogs. */
+        delete: operations["custom_catalogs_destroy"];
+        options?: never;
+        head?: never;
+        /** @description CRUD for company-defined reusable lookup catalogs. */
+        patch: operations["custom_catalogs_partial_update"];
+        trace?: never;
+    };
+    "/api/customers/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD & parameterized search for frequent Customer records. */
+        get: operations["customers_list"];
+        put?: never;
+        /** @description CRUD & parameterized search for frequent Customer records. */
+        post: operations["customers_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/customers/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD & parameterized search for frequent Customer records. */
+        get: operations["customers_retrieve"];
+        /** @description CRUD & parameterized search for frequent Customer records. */
+        put: operations["customers_update"];
+        post?: never;
+        /** @description CRUD & parameterized search for frequent Customer records. */
+        delete: operations["customers_destroy"];
+        options?: never;
+        head?: never;
+        /** @description CRUD & parameterized search for frequent Customer records. */
+        patch: operations["customers_partial_update"];
+        trace?: never;
+    };
     "/api/health/": {
         parameters: {
             query?: never;
@@ -24,10 +257,279 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/invoice-fields/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD and dry-run validation preview for company-defined InvoiceFieldDefinitions. */
+        get: operations["invoice_fields_list"];
+        put?: never;
+        /** @description CRUD and dry-run validation preview for company-defined InvoiceFieldDefinitions. */
+        post: operations["invoice_fields_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/invoice-fields/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD and dry-run validation preview for company-defined InvoiceFieldDefinitions. */
+        get: operations["invoice_fields_retrieve"];
+        /** @description CRUD and dry-run validation preview for company-defined InvoiceFieldDefinitions. */
+        put: operations["invoice_fields_update"];
+        post?: never;
+        /** @description CRUD and dry-run validation preview for company-defined InvoiceFieldDefinitions. */
+        delete: operations["invoice_fields_destroy"];
+        options?: never;
+        head?: never;
+        /** @description CRUD and dry-run validation preview for company-defined InvoiceFieldDefinitions. */
+        patch: operations["invoice_fields_partial_update"];
+        trace?: never;
+    };
+    "/api/invoice-fields/preview-validate/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Dry-run validate and resolve active custom fields
+         * @description CRUD and dry-run validation preview for company-defined InvoiceFieldDefinitions.
+         */
+        post: operations["invoice_fields_preview_validate_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/item-templates/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD & parameterized search for editable ItemTemplate records. */
+        get: operations["item_templates_list"];
+        put?: never;
+        /** @description CRUD & parameterized search for editable ItemTemplate records. */
+        post: operations["item_templates_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/item-templates/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD & parameterized search for editable ItemTemplate records. */
+        get: operations["item_templates_retrieve"];
+        /** @description CRUD & parameterized search for editable ItemTemplate records. */
+        put: operations["item_templates_update"];
+        post?: never;
+        /** @description CRUD & parameterized search for editable ItemTemplate records. */
+        delete: operations["item_templates_destroy"];
+        options?: never;
+        head?: never;
+        /** @description CRUD & parameterized search for editable ItemTemplate records. */
+        patch: operations["item_templates_partial_update"];
+        trace?: never;
+    };
+    "/api/organization/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get active organization fiscal profile
+         * @description Retrieve or update the active Organization's fiscal profile.
+         */
+        get: operations["organization_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update active organization fiscal profile
+         * @description Retrieve or update the active Organization's fiscal profile.
+         */
+        patch: operations["organization_partial_update"];
+        trace?: never;
+    };
+    "/api/organization/logo/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Upload organization logo to private S3
+         * @description Upload validated PNG/JPEG/WEBP logo directly to private S3.
+         */
+        post: operations["organization_logo_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/team/memberships/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List organization memberships
+         * @description List or create organization team memberships and WhatsApp/Portal roles.
+         */
+        get: operations["team_memberships_list"];
+        put?: never;
+        /**
+         * Add or invite a team member
+         * @description List or create organization team memberships and WhatsApp/Portal roles.
+         */
+        post: operations["team_memberships_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/team/memberships/{membership_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete a team membership
+         * @description Update or remove a membership while enforcing 1-to-1 supervisor governance.
+         */
+        delete: operations["team_memberships_destroy"];
+        options?: never;
+        head?: never;
+        /**
+         * Update team member roles or supervisor assignment
+         * @description Update or remove a membership while enforcing 1-to-1 supervisor governance.
+         */
+        patch: operations["team_memberships_partial_update"];
+        trace?: never;
+    };
+    "/api/team/supervisors/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List eligible supervisors in active organization
+         * @description List active memberships eligible to supervise Generators in the active org.
+         */
+        get: operations["team_supervisors_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AcceptInvite: {
+            /** Format: uuid */
+            organization_id: string;
+            token: string;
+            password: string;
+        };
+        /**
+         * @description * `INVOICE_HEADER` - Invoice Header
+         *     * `LINE_ITEM` - Line Item
+         * @enum {string}
+         */
+        AppliesToEnum: "INVOICE_HEADER" | "LINE_ITEM";
+        AuthSession: {
+            user: components["schemas"]["UserSummary"];
+            memberships: components["schemas"]["MembershipSummary"][];
+            csrf_token: string;
+        };
+        /**
+         * @description * `TRIAL` - Trial
+         *     * `ACTIVE` - Active
+         *     * `PAST_DUE` - Past Due
+         *     * `SUSPENDED` - Suspended
+         *     * `CANCELLED` - Cancelled
+         * @enum {string}
+         */
+        BillingStatusEnum: "TRIAL" | "ACTIVE" | "PAST_DUE" | "SUSPENDED" | "CANCELLED";
+        CsrfToken: {
+            csrf_token: string;
+        };
+        CustomFieldPreviewRequest: {
+            /** Format: uuid */
+            customer_id?: string | null;
+            /** Format: uuid */
+            item_template_id?: string | null;
+            inputs?: {
+                [key: string]: unknown;
+            };
+        };
+        CustomFieldPreviewResponse: {
+            resolved: components["schemas"]["ResolvedFieldItem"][];
+        };
+        Customer: {
+            /** Format: uuid */
+            readonly id: string;
+            rfc: string;
+            legal_name: string;
+            tax_regime: string;
+            postal_code: string;
+            /** Format: email */
+            email: string;
+            internal_code?: string;
+            default_payment_form?: string;
+            default_cfdi_use?: string;
+            credit_days?: number;
+            extra_attributes?: unknown;
+            is_active?: boolean;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
         /**
          * @description * `ok` - ok
          *     * `error` - error
@@ -39,12 +541,343 @@ export interface components {
             status: components["schemas"]["StatusEnum"];
             database: components["schemas"]["DatabaseEnum"];
         };
+        InvoiceFieldDefinition: {
+            /** Format: uuid */
+            readonly id: string;
+            key: string;
+            label: string;
+            prompt_text?: string;
+            applies_to?: components["schemas"]["AppliesToEnum"];
+            display_order?: number;
+            is_required?: boolean;
+            is_active?: boolean;
+            source_type: components["schemas"]["SourceTypeEnum"];
+            source_config?: unknown;
+            target_mapping?: components["schemas"]["TargetMappingEnum"];
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        ItemTemplate: {
+            /** Format: uuid */
+            readonly id: string;
+            name: string;
+            description: string;
+            sku?: string;
+            sat_product_key: string;
+            sat_unit_key: string;
+            /** Format: decimal */
+            default_unit_price: string;
+            tax_config?: unknown;
+            readonly sample_tax_preview: {
+                [key: string]: string;
+            };
+            is_active?: boolean;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        Login: {
+            /** Format: email */
+            email: string;
+            password: string;
+        };
+        MembershipSummary: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly organization_id: string;
+            readonly organization_name: string;
+            readonly organization_rfc: string;
+            portal_role?: components["schemas"]["PortalRoleEnum"];
+            whatsapp_role?: components["schemas"]["WhatsappRoleEnum"];
+            is_active?: boolean;
+        };
+        OrganizationCatalog: {
+            /** Format: uuid */
+            readonly id: string;
+            slug: string;
+            name: string;
+            description?: string;
+            is_active?: boolean;
+            readonly entry_count: number;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        OrganizationCatalogEntry: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly catalog_id: string;
+            code: string;
+            label: string;
+            metadata?: unknown;
+            display_order?: number;
+            is_active?: boolean;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        OrganizationLogoResponse: {
+            logo_s3_key: string;
+            /** Format: uri */
+            logo_url: string;
+        };
+        OrganizationLogoUpload: {
+            /** Format: uri */
+            file: string;
+        };
+        OrganizationProfile: {
+            /** Format: uuid */
+            readonly id: string;
+            name: string;
+            rfc?: string;
+            tax_regime?: string;
+            postal_code?: string;
+            reply_to_email?: string;
+            cc_email?: string;
+            readonly logo_s3_key: string;
+            readonly logo_url: string | null;
+            readonly billing_status: components["schemas"]["BillingStatusEnum"];
+            readonly is_active: boolean;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        PatchedCustomer: {
+            /** Format: uuid */
+            readonly id?: string;
+            rfc?: string;
+            legal_name?: string;
+            tax_regime?: string;
+            postal_code?: string;
+            /** Format: email */
+            email?: string;
+            internal_code?: string;
+            default_payment_form?: string;
+            default_cfdi_use?: string;
+            credit_days?: number;
+            extra_attributes?: unknown;
+            is_active?: boolean;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+        };
+        PatchedInvoiceFieldDefinition: {
+            /** Format: uuid */
+            readonly id?: string;
+            key?: string;
+            label?: string;
+            prompt_text?: string;
+            applies_to?: components["schemas"]["AppliesToEnum"];
+            display_order?: number;
+            is_required?: boolean;
+            is_active?: boolean;
+            source_type?: components["schemas"]["SourceTypeEnum"];
+            source_config?: unknown;
+            target_mapping?: components["schemas"]["TargetMappingEnum"];
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+        };
+        PatchedItemTemplate: {
+            /** Format: uuid */
+            readonly id?: string;
+            name?: string;
+            description?: string;
+            sku?: string;
+            sat_product_key?: string;
+            sat_unit_key?: string;
+            /** Format: decimal */
+            default_unit_price?: string;
+            tax_config?: unknown;
+            readonly sample_tax_preview?: {
+                [key: string]: string;
+            };
+            is_active?: boolean;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+        };
+        PatchedOrganizationCatalog: {
+            /** Format: uuid */
+            readonly id?: string;
+            slug?: string;
+            name?: string;
+            description?: string;
+            is_active?: boolean;
+            readonly entry_count?: number;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+        };
+        PatchedOrganizationCatalogEntry: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: uuid */
+            readonly catalog_id?: string;
+            code?: string;
+            label?: string;
+            metadata?: unknown;
+            display_order?: number;
+            is_active?: boolean;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+        };
+        PatchedOrganizationProfile: {
+            /** Format: uuid */
+            readonly id?: string;
+            name?: string;
+            rfc?: string;
+            tax_regime?: string;
+            postal_code?: string;
+            reply_to_email?: string;
+            cc_email?: string;
+            readonly logo_s3_key?: string;
+            readonly logo_url?: string | null;
+            readonly billing_status?: components["schemas"]["BillingStatusEnum"];
+            readonly is_active?: boolean;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+        };
+        PatchedTeamMembershipUpdate: {
+            full_name?: string;
+            phone_number?: string | null;
+            portal_role?: components["schemas"]["PortalRoleEnum"];
+            whatsapp_role?: components["schemas"]["WhatsappRoleEnum"];
+            /** Format: uuid */
+            supervisor_membership?: string | null;
+            is_active?: boolean;
+        };
+        /**
+         * @description * `ADMIN` - Admin
+         *     * `SUPERVISOR` - Supervisor
+         *     * `GENERATOR` - Generator
+         *     * `VIEWER` - Viewer
+         *     * `NONE` - None
+         * @enum {string}
+         */
+        PortalRoleEnum: "ADMIN" | "SUPERVISOR" | "GENERATOR" | "VIEWER" | "NONE";
+        RegisterOrganization: {
+            /** Format: email */
+            email: string;
+            password: string;
+            full_name: string;
+            phone_number?: string;
+            organization_name: string;
+            rfc: string;
+            /** @default 601 */
+            tax_regime: string;
+            postal_code: string;
+        };
+        ResolvedFieldItem: {
+            key: string;
+            target_mapping: string;
+            raw_value: string;
+            formatted_value: string;
+            label: string;
+        };
+        /**
+         * @description * `DB_ENTITY_FIELD` - Database Entity Field
+         *     * `DB_CATALOG_SELECT` - Database Catalog Select
+         *     * `OPEN_FIELD` - Open Input Field
+         *     * `FIXED_DEFAULT` - Fixed Default
+         * @enum {string}
+         */
+        SourceTypeEnum: "DB_ENTITY_FIELD" | "DB_CATALOG_SELECT" | "OPEN_FIELD" | "FIXED_DEFAULT";
         /**
          * @description * `ok` - ok
          *     * `degraded` - degraded
          * @enum {string}
          */
         StatusEnum: "ok" | "degraded";
+        SupervisorOption: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: email */
+            readonly email: string;
+            readonly full_name: string;
+            portal_role?: components["schemas"]["PortalRoleEnum"];
+            whatsapp_role?: components["schemas"]["WhatsappRoleEnum"];
+        };
+        /**
+         * @description * `INTERNAL_METADATA` - Internal Metadata
+         *     * `PDF_CUSTOM_SECTION` - PDF Custom Section
+         *     * `EMAIL_METADATA` - Email Metadata
+         *     * `CFDI_SERIES` - CFDI Series
+         *     * `CFDI_EXTERNAL_ID` - CFDI External ID
+         *     * `CFDI_PAYMENT_FORM` - CFDI Payment Form
+         *     * `CFDI_USE` - CFDI Use
+         *     * `CFDI_CONDITIONS` - CFDI Conditions
+         *     * `ITEM_SKU` - Item SKU
+         * @enum {string}
+         */
+        TargetMappingEnum: "INTERNAL_METADATA" | "PDF_CUSTOM_SECTION" | "EMAIL_METADATA" | "CFDI_SERIES" | "CFDI_EXTERNAL_ID" | "CFDI_PAYMENT_FORM" | "CFDI_USE" | "CFDI_CONDITIONS" | "ITEM_SKU";
+        TeamMembership: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly user_id: string;
+            /** Format: email */
+            readonly email: string;
+            readonly full_name: string;
+            readonly phone_number: string | null;
+            portal_role?: components["schemas"]["PortalRoleEnum"];
+            whatsapp_role?: components["schemas"]["WhatsappRoleEnum"];
+            /** Format: uuid */
+            supervisor_membership?: string | null;
+            /** Format: email */
+            readonly supervisor_email: string | null;
+            is_active?: boolean;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        TeamMembershipCreate: {
+            /** Format: email */
+            email: string;
+            /** @default  */
+            full_name: string;
+            phone_number?: string | null;
+            /** @default NONE */
+            portal_role: components["schemas"]["PortalRoleEnum"];
+            /** @default NONE */
+            whatsapp_role: components["schemas"]["WhatsappRoleEnum"];
+            /** Format: uuid */
+            supervisor_membership?: string | null;
+            /** @default true */
+            send_invite: boolean;
+        };
+        UserSummary: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: email */
+            readonly email: string;
+            readonly full_name: string;
+            readonly phone_number: string | null;
+        };
+        /**
+         * @description * `SUPERVISOR` - Supervisor
+         *     * `GENERATOR` - Generator
+         *     * `NONE` - None
+         * @enum {string}
+         */
+        WhatsappRoleEnum: "SUPERVISOR" | "GENERATOR" | "NONE";
     };
     responses: never;
     parameters: never;
@@ -54,6 +887,548 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    auth_accept_invite_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcceptInvite"];
+                "application/x-www-form-urlencoded": components["schemas"]["AcceptInvite"];
+                "multipart/form-data": components["schemas"]["AcceptInvite"];
+            };
+        };
+        responses: {
+            /** @description Invite accepted */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    auth_csrf_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CsrfToken"];
+                };
+            };
+        };
+    };
+    auth_login_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Login"];
+                "application/x-www-form-urlencoded": components["schemas"]["Login"];
+                "multipart/form-data": components["schemas"]["Login"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthSession"];
+                };
+            };
+            /** @description Invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    auth_logout_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    auth_me_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthSession"];
+                };
+            };
+        };
+    };
+    auth_register_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterOrganization"];
+                "application/x-www-form-urlencoded": components["schemas"]["RegisterOrganization"];
+                "multipart/form-data": components["schemas"]["RegisterOrganization"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthSession"];
+                };
+            };
+        };
+    };
+    custom_catalogs_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganizationCatalog"][];
+                };
+            };
+        };
+    };
+    custom_catalogs_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrganizationCatalog"];
+                "application/x-www-form-urlencoded": components["schemas"]["OrganizationCatalog"];
+                "multipart/form-data": components["schemas"]["OrganizationCatalog"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganizationCatalog"];
+                };
+            };
+        };
+    };
+    custom_catalogs_entries_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                catalog_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganizationCatalogEntry"][];
+                };
+            };
+        };
+    };
+    custom_catalogs_entries_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                catalog_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrganizationCatalogEntry"];
+                "application/x-www-form-urlencoded": components["schemas"]["OrganizationCatalogEntry"];
+                "multipart/form-data": components["schemas"]["OrganizationCatalogEntry"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganizationCatalogEntry"];
+                };
+            };
+        };
+    };
+    custom_catalogs_entries_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                catalog_id: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganizationCatalogEntry"];
+                };
+            };
+        };
+    };
+    custom_catalogs_entries_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                catalog_id: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    custom_catalogs_entries_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                catalog_id: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedOrganizationCatalogEntry"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedOrganizationCatalogEntry"];
+                "multipart/form-data": components["schemas"]["PatchedOrganizationCatalogEntry"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganizationCatalogEntry"];
+                };
+            };
+        };
+    };
+    custom_catalogs_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un Cadena UUID que identifique este organization catalog. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganizationCatalog"];
+                };
+            };
+        };
+    };
+    custom_catalogs_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un Cadena UUID que identifique este organization catalog. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrganizationCatalog"];
+                "application/x-www-form-urlencoded": components["schemas"]["OrganizationCatalog"];
+                "multipart/form-data": components["schemas"]["OrganizationCatalog"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganizationCatalog"];
+                };
+            };
+        };
+    };
+    custom_catalogs_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un Cadena UUID que identifique este organization catalog. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    custom_catalogs_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un Cadena UUID que identifique este organization catalog. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedOrganizationCatalog"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedOrganizationCatalog"];
+                "multipart/form-data": components["schemas"]["PatchedOrganizationCatalog"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganizationCatalog"];
+                };
+            };
+        };
+    };
+    customers_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Customer"][];
+                };
+            };
+        };
+    };
+    customers_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Customer"];
+                "application/x-www-form-urlencoded": components["schemas"]["Customer"];
+                "multipart/form-data": components["schemas"]["Customer"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Customer"];
+                };
+            };
+        };
+    };
+    customers_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un Cadena UUID que identifique este customer. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Customer"];
+                };
+            };
+        };
+    };
+    customers_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un Cadena UUID que identifique este customer. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Customer"];
+                "application/x-www-form-urlencoded": components["schemas"]["Customer"];
+                "multipart/form-data": components["schemas"]["Customer"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Customer"];
+                };
+            };
+        };
+    };
+    customers_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un Cadena UUID que identifique este customer. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    customers_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un Cadena UUID que identifique este customer. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedCustomer"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedCustomer"];
+                "multipart/form-data": components["schemas"]["PatchedCustomer"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Customer"];
+                };
+            };
+        };
+    };
     health_retrieve: {
         parameters: {
             query?: never;
@@ -77,6 +1452,494 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthResponse"];
+                };
+            };
+        };
+    };
+    invoice_fields_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceFieldDefinition"][];
+                };
+            };
+        };
+    };
+    invoice_fields_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InvoiceFieldDefinition"];
+                "application/x-www-form-urlencoded": components["schemas"]["InvoiceFieldDefinition"];
+                "multipart/form-data": components["schemas"]["InvoiceFieldDefinition"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceFieldDefinition"];
+                };
+            };
+        };
+    };
+    invoice_fields_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un Cadena UUID que identifique este invoice field definition. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceFieldDefinition"];
+                };
+            };
+        };
+    };
+    invoice_fields_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un Cadena UUID que identifique este invoice field definition. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InvoiceFieldDefinition"];
+                "application/x-www-form-urlencoded": components["schemas"]["InvoiceFieldDefinition"];
+                "multipart/form-data": components["schemas"]["InvoiceFieldDefinition"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceFieldDefinition"];
+                };
+            };
+        };
+    };
+    invoice_fields_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un Cadena UUID que identifique este invoice field definition. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    invoice_fields_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un Cadena UUID que identifique este invoice field definition. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedInvoiceFieldDefinition"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedInvoiceFieldDefinition"];
+                "multipart/form-data": components["schemas"]["PatchedInvoiceFieldDefinition"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceFieldDefinition"];
+                };
+            };
+        };
+    };
+    invoice_fields_preview_validate_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CustomFieldPreviewRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CustomFieldPreviewRequest"];
+                "multipart/form-data": components["schemas"]["CustomFieldPreviewRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomFieldPreviewResponse"];
+                };
+            };
+        };
+    };
+    item_templates_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemTemplate"][];
+                };
+            };
+        };
+    };
+    item_templates_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemTemplate"];
+                "application/x-www-form-urlencoded": components["schemas"]["ItemTemplate"];
+                "multipart/form-data": components["schemas"]["ItemTemplate"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemTemplate"];
+                };
+            };
+        };
+    };
+    item_templates_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un Cadena UUID que identifique este item template. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemTemplate"];
+                };
+            };
+        };
+    };
+    item_templates_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un Cadena UUID que identifique este item template. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemTemplate"];
+                "application/x-www-form-urlencoded": components["schemas"]["ItemTemplate"];
+                "multipart/form-data": components["schemas"]["ItemTemplate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemTemplate"];
+                };
+            };
+        };
+    };
+    item_templates_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un Cadena UUID que identifique este item template. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    item_templates_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un Cadena UUID que identifique este item template. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedItemTemplate"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedItemTemplate"];
+                "multipart/form-data": components["schemas"]["PatchedItemTemplate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemTemplate"];
+                };
+            };
+        };
+    };
+    organization_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganizationProfile"];
+                };
+            };
+        };
+    };
+    organization_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedOrganizationProfile"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedOrganizationProfile"];
+                "multipart/form-data": components["schemas"]["PatchedOrganizationProfile"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganizationProfile"];
+                };
+            };
+        };
+    };
+    organization_logo_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["OrganizationLogoUpload"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganizationLogoResponse"];
+                };
+            };
+        };
+    };
+    team_memberships_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeamMembership"][];
+                };
+            };
+        };
+    };
+    team_memberships_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TeamMembershipCreate"];
+                "application/x-www-form-urlencoded": components["schemas"]["TeamMembershipCreate"];
+                "multipart/form-data": components["schemas"]["TeamMembershipCreate"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeamMembership"];
+                };
+            };
+        };
+    };
+    team_memberships_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                membership_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    team_memberships_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                membership_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedTeamMembershipUpdate"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedTeamMembershipUpdate"];
+                "multipart/form-data": components["schemas"]["PatchedTeamMembershipUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeamMembership"];
+                };
+            };
+        };
+    };
+    team_supervisors_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupervisorOption"][];
                 };
             };
         };

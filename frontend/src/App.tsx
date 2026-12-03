@@ -1,6 +1,16 @@
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import { fetchHealth } from "./api/client";
+import { PortalLayout, ProtectedRoute } from "./components/PortalLayout";
+import { AuthProvider } from "./context/AuthContext";
+import { AcceptInvitePage } from "./pages/AcceptInvitePage";
+import { CustomFieldsPage } from "./pages/CustomFieldsPage";
+import { CustomersPage } from "./pages/CustomersPage";
+import { FiscalProfilePage } from "./pages/FiscalProfilePage";
+import { ItemTemplatesPage } from "./pages/ItemTemplatesPage";
+import { LoginPage } from "./pages/LoginPage";
+import { RegisterPage } from "./pages/RegisterPage";
+import { TeamPage } from "./pages/TeamPage";
 
 function HealthStatusCard() {
   const { data, isPending, isError, error } = useQuery({
@@ -18,10 +28,6 @@ function HealthStatusCard() {
         <h1 className="mt-1 text-2xl font-bold text-slate-900">
           Multi-Tenant CFDI 4.0 Portal
         </h1>
-        <p className="mt-2 text-sm text-slate-600">
-          Phase 0 platform bootstrap &amp; API contract verification.
-        </p>
-
         <div className="mt-6 rounded-lg bg-slate-50 p-4 text-sm">
           {isPending && (
             <p className="text-slate-600" role="status">
@@ -50,7 +56,21 @@ function HealthStatusCard() {
 export function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<HealthStatusCard />} />
+      <Route path="/health" element={<HealthStatusCard />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route path="/accept-invite" element={<AcceptInvitePage />} />
+      <Route element={<ProtectedRoute />}>
+        <Route element={<PortalLayout />}>
+          <Route path="/fiscal-profile" element={<FiscalProfilePage />} />
+          <Route path="/team" element={<TeamPage />} />
+          <Route path="/customers" element={<CustomersPage />} />
+          <Route path="/item-templates" element={<ItemTemplatesPage />} />
+          <Route path="/custom-fields" element={<CustomFieldsPage />} />
+          <Route path="/" element={<Navigate to="/fiscal-profile" replace />} />
+        </Route>
+      </Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
@@ -70,7 +90,9 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <AppRoutes />
+        <AuthProvider>
+          <AppRoutes />
+        </AuthProvider>
       </BrowserRouter>
     </QueryClientProvider>
   );

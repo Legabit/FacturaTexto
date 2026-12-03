@@ -28,3 +28,18 @@ if not DATABASES["migrator"]["PASSWORD"]:
 # Use single-database test mirror avoidance; pytest fixture manages migrations via migrator.
 DATABASES["default"]["TEST"] = {"NAME": DATABASES["default"]["NAME"]}
 DATABASES["migrator"]["TEST"] = {"MIRROR": "default"}
+
+AWS_ENDPOINT_URL = os.environ.get("AWS_ENDPOINT_URL") or "http://127.0.0.1:4566"
+AWS_S3_PUBLIC_ENDPOINT_URL = os.environ.get("AWS_S3_PUBLIC_ENDPOINT_URL") or AWS_ENDPOINT_URL
+AWS_ACCESS_KEY_ID = os.environ.get("AWS_ACCESS_KEY_ID") or "localstack-test-key"
+AWS_SECRET_ACCESS_KEY = os.environ.get("AWS_SECRET_ACCESS_KEY") or "localstack-test-secret"
+
+REST_FRAMEWORK = {
+    **REST_FRAMEWORK,  # noqa: F405
+    "DEFAULT_THROTTLE_RATES": {
+        "auth_login": "1000/minute",
+        "auth_register": "1000/minute",
+        "auth_invite": "1000/minute",
+        "logo_upload": "1000/minute",
+    },
+}

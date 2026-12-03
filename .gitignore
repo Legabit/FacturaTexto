@@ -17,6 +17,7 @@ coverage.xml
 node_modules/
 frontend/dist/
 frontend/.vite/
+frontend/coverage/
 *.tsbuildinfo
 
 # Environment & local secrets

@@ -64,6 +64,18 @@ jobs:
           --health-interval=5s
           --health-timeout=5s
           --health-retries=10
+      localstack:
+        image: localstack/localstack:4.0.3
+        env:
+          SERVICES: s3,sqs,ses
+          AWS_DEFAULT_REGION: us-east-1
+        ports:
+          - 4566:4566
+        options: >-
+          --health-cmd="curl -fsS http://localhost:4566/_localstack/health | grep -q '\"s3\":'"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=12
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
@@ -100,9 +112,10 @@ jobs:
           DJANGO_SETTINGS_MODULE: config.settings.test
           DATABASE_HOST: 127.0.0.1
           DATABASE_PORT: "5432"
+          AWS_ENDPOINT_URL: http://127.0.0.1:4566
         run: |
           uv run pytest
-          uv run coverage report --include="apps/tenancy/*.py,apps/core/phone.py" --fail-under=100
+          uv run coverage report --include="apps/tenancy/*.py,apps/core/phone.py,apps/catalogs/tax.py,apps/catalogs/custom_fields.py,apps/accounts/permissions.py" --fail-under=100
 
   frontend:
     name: Frontend Contract, Lint, Typecheck & Vitest
@@ -136,8 +149,8 @@ jobs:
         run: |
           pnpm lint
           pnpm typecheck
-      - name: Vitest + MSW smoke tests & production build
+      - name: Vitest + MSW tests & coverage + production build
         working-directory: frontend
         run: |
-          pnpm test
+          pnpm test:coverage
           pnpm build

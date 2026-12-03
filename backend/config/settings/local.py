@@ -29,3 +29,8 @@ if not DATABASES["migrator"]["PASSWORD"]:
     DATABASES["migrator"]["PASSWORD"] = os.environ.get(
         "LOCAL_MIGRATOR_DB_CRED", "facturatexto_migrator_local"
     )
+
+AWS_ENDPOINT_URL = os.environ.get("AWS_ENDPOINT_URL") or "http://127.0.0.1:4566"
+AWS_S3_PUBLIC_ENDPOINT_URL = os.environ.get("AWS_S3_PUBLIC_ENDPOINT_URL") or AWS_ENDPOINT_URL
+AWS_ACCESS_KEY_ID = os.environ.get("AWS_ACCESS_KEY_ID") or "localstack-dev-key"
+AWS_SECRET_ACCESS_KEY = os.environ.get("AWS_SECRET_ACCESS_KEY") or "localstack-dev-secret"
